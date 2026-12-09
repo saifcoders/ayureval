@@ -1056,32 +1056,50 @@ class VectorStoreService:
         return results[:top_k]
 
 
-# Singleton instance for application-wide reuse
-vector_store = VectorStoreService()
+# Singleton instance for application-wide reuse.
+# Initialized defensively: if ChromaDB/ONNX runtime is unavailable at import
+# time (e.g., minimal deploy image), we degrade gracefully rather than
+# crashing the entire application startup.
+try:
+    vector_store = VectorStoreService()
+except Exception as _exc:  # noqa: BLE001
+    print(f"[VectorStore] Deferred initialization (ChromaDB unavailable at import): {_exc}")
+    vector_store = None
+
+
+def _require_vector_store():
+    """Ensure vector_store is available; raise a clear error if not."""
+    if vector_store is None:
+        raise RuntimeError(
+            "VectorStoreService is not available (ChromaDB/ONNX runtime "
+            "not initialized). Set MODEL_DOWNLOAD_URL or ensure chromadb "
+            "and onnxruntime are installed."
+        )
+    return vector_store
 
 
 def search_classical_sources(query: str, top_k: int = 3) -> List[Dict[str, Any]]:
     """Convenience functional interface to search the vector database."""
-    return vector_store.search_classical_sources(query=query, top_k=top_k)
+    return _require_vector_store().search_classical_sources(query=query, top_k=top_k)
 
 
 def search_classical_sources_batch(
     queries: List[str], top_k: int = 2
 ) -> List[List[Dict[str, Any]]]:
     """Convenience functional interface for batched vector search."""
-    return vector_store.search_classical_sources_batch(queries=queries, top_k=top_k)
+    return _require_vector_store().search_classical_sources_batch(queries=queries, top_k=top_k)
 
 
 def hybrid_search(
     query: str, top_k: int = 3, alpha: float = 0.6
 ) -> List[Dict[str, Any]]:
     """Convenience functional interface for hybrid dense + BM25 search."""
-    return vector_store.hybrid_search(query=query, top_k=top_k, alpha=alpha)
+    return _require_vector_store().hybrid_search(query=query, top_k=top_k, alpha=alpha)
 
 
 def search_charaka_sutrasthana_v2(query: str, top_k: int = 5) -> List[Dict[str, Any]]:
     """Convenience functional interface to search the Charaka v2 SQLite dataset."""
-    return vector_store.search_charaka_sutrasthana_v2(query=query, top_k=top_k)
+    return _require_vector_store().search_charaka_sutrasthana_v2(query=query, top_k=top_k)
 
 
 # Authentic canonical sample dataset representing the Brihat Trayi

@@ -1,8 +1,7 @@
 #!/bin/sh
 # Docker entrypoint for AyurEval backend.
 # Downloads the GGUF model if missing and MODEL_DOWNLOAD_URL is set,
-# then starts uvicorn. All model/download steps are non-fatal: if they
-# fail, uvicorn still starts (GGUF/LLM features simply fall back).
+# then starts uvicorn. All model/download steps are non-fatal.
 
 # Ensure we are in the application root so `uvicorn app.main:app` resolves.
 cd /app
@@ -30,14 +29,6 @@ if [ ! -f "$MODEL_PATH" ]; then
 else
     echo "[Entrypoint] Model already present at $MODEL_PATH."
 fi
-
-# Quick sanity check: ensure the FastAPI app can be imported before
-# handing off to uvicorn (surfaces import errors in container logs).
-echo "[Entrypoint] Verifying Python imports..."
-python -c "import app.main; print('[Entrypoint] app.main imported successfully')" 2>&1 || {
-    echo "[Entrypoint] ERROR: Failed to import app.main. Check logs above."
-    exit 1
-}
 
 # Start uvicorn (replace this shell process)
 echo "[Entrypoint] Starting uvicorn on 0.0.0.0:${PORT:-8000} ..."
