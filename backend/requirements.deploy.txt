@@ -19,5 +19,9 @@ beautifulsoup4>=4.12.0
 # Vector Database (imported at module level in vector_store.py)
 chromadb>=0.4.24
 
+# ONNX Runtime for ChromaDB DefaultEmbeddingFunction (required at runtime,
+# but installed as a wheel — no compilation needed)
+onnxruntime>=1.17.0
+
 # Document Ingestion (PDF Samhitas & Scientific Papers)
 pypdf>=4.1.0
