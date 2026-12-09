@@ -20,6 +20,9 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY backend/app ./app
 COPY backend/data ./data
 
+# Copy root-level backend module needed by auditor.py (imported as top-level module)
+COPY backend/siddhanta_kosha_loader.py ./app/siddhanta_kosha_loader.py
+
 # Copy entrypoint script
 COPY backend/docker-entrypoint.sh ./docker-entrypoint.sh
 RUN chmod +x ./docker-entrypoint.sh
