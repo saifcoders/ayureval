@@ -851,16 +851,21 @@ class AyurParamService:
         relevant. Raw / garbled OCR passage snippets are NEVER embedded in the
         answer; only a clean citation label is used as a light reference.
         """
-        # ChromaDB BYPASSED — no vector-DB retrieval for answer generation.
-        raw_passages = []
-        passages = []
+        # Retrieve Charaka Sutrasthana v2 passages for classical citation context.
+        raw_passages: List[Dict[str, Any]] = []
+        try:
+            from app.services.vector_store import search_charaka_sutrasthana_v2
+            raw_passages = search_charaka_sutrasthana_v2(question, top_k=3)
+        except Exception:
+            raw_passages = []
+        passages = raw_passages
 
         entities = self._extract_entities(question)
         botanical_entities = extract_botanical_entities(question)
         primary_herb = botanical_entities[0] if botanical_entities else None
 
-        # Bug 3: herb-aware passage prioritisation (used only to pick a light citation).
-        if primary_herb:
+        # Herb-aware passage prioritisation (used to pick a light citation).
+        if primary_herb and passages:
             herb_passages = [p for p in passages if _herb_mentioned_in_passage(p.get("text", ""), primary_herb)]
             if herb_passages:
                 passages = herb_passages + [p for p in passages if p not in herb_passages]
@@ -910,7 +915,8 @@ class AyurParamService:
         else:
             sentences.append(
                 f"Classical Ayurveda approaches '{question.strip()}' by evaluating the patient's constitution "
-                f"(Prakriti), doshic balance, and digestive strength (Agni)."
+                f"(Prakriti), doshic balance, and digestive strength (Agni), with reference to "
+                f"classical Samhita texts."
             )
 
         if citation_label:
@@ -918,6 +924,16 @@ class AyurParamService:
 
         if modern_takeaway:
             sentences.append(modern_takeaway)
+
+        # Add a sentence about classical verse support when verses were retrieved.
+        if passages:
+            top = passages[0]
+            verse_id = top.get("id", "") or ""
+            chapter = top.get("chapter", "") or ""
+            if verse_id:
+                sentences.append(
+                    f"Referenced in {chapter or 'Charaka Samhita'}, verse {verse_id}."
+                )
 
         sentences.append(
             "As always, treatment should be individualized by a registered Ayurvedic physician rather than self-prescribed."

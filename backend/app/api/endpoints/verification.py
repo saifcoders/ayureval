@@ -342,7 +342,7 @@ async def ask_question(request: AskRequest) -> VerificationReportResponse:
             transliteration = (p.get("transliteration") or "").strip()
             english = (p.get("english_translation") or "").strip()
             txt = english or transliteration or sanskrit or ""
-            if not txt or len(txt.strip()) < 10:
+            if not txt:
                 continue
 
             clean_passages.append(
@@ -554,14 +554,20 @@ async def ask_question(request: AskRequest) -> VerificationReportResponse:
                 claim_text=(
                     "Claim #2 — Charaka Samhita Reference\n"
                     + "Source: Not available\n\n"
-                    + "In simple terms: No clean classical passage found for this specific query."
+                    + "In simple terms: No Charaka Sutrasthana v2 verses were retrieved for this query. "
+                    + "The classical verse database may not be available in this deployment, "
+                    + "or no verses matched the query terms."
                 ),
                 category=VerificationCategory.INSUFFICIENT_EVIDENCE,
                 classical_reference=None,
                 original_passage="",
                 commentary_note="",
                 scientific_evidence="",
-                reasoning="No clean classical passage survived filtering for this query.",
+                reasoning=(
+                    "Charaka Sutrasthana v2 SQLite search returned zero passages. "
+                    "Possible causes: DB file not deployed to this environment, "
+                    "or query terms did not match any verse in chapter/topic/Sanskrit/English fields."
+                ),
             )
 
         return VerificationReportResponse(

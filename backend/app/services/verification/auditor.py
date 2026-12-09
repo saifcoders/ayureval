@@ -1220,7 +1220,7 @@ class VerificationAuditor:
             summary_parts.append(f"{insufficient} claim(s) lacking sufficient evidence")
 
         details = "; ".join(summary_parts) if summary_parts else "Claims analyzed against classical corpora."
-        return f"AyurEval audit complete: {len(claims)} claim(s) evaluated against NIIMH 28-Book Classical Corpus. Findings: {details}."
+        return f"AyurEval audit complete: {len(claims)} claim(s) evaluated against NIIMH 28-Book Classical Corpus and Charaka Sutrasthana v2. Findings: {details}."
 
     def _generate_limitations(self, claims: List[ClaimVerificationResult]) -> List[str]:
         """Provides transparent academic uncertainty notices."""

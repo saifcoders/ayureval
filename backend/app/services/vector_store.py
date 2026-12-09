@@ -823,12 +823,36 @@ class VectorStoreService:
             citation.
         """
         db_path = settings.charaka_samhita_master_full_db_path
-        if not os.path.exists(db_path):
-            # Fall back to v2.db if the full merged DB is not yet built
-            db_path = settings.charaka_sutrasthana_v2_db_path
-        if not os.path.exists(db_path):
-            print(f"[VectorStore] Charaka master DB not found at {db_path}")
+        # Try multiple candidate paths for Docker deployment compatibility:
+        # 1. Configured relative path (local dev from backend/app/)
+        # 2. /app/data/<filename> (Docker deployment)
+        # 3. backend/data/<filename> relative to project root
+        candidate_paths = [
+            db_path,
+            f"/app/data/{os.path.basename(db_path)}",
+            os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", os.path.basename(db_path)),
+        ]
+        resolved_db_path = None
+        for p in candidate_paths:
+            if os.path.exists(p):
+                resolved_db_path = p
+                break
+        if not resolved_db_path:
+            # Fall back to v2.db with same candidate logic
+            db_path_v2 = settings.charaka_sutrasthana_v2_db_path
+            candidate_paths_v2 = [
+                db_path_v2,
+                f"/app/data/{os.path.basename(db_path_v2)}",
+                os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", os.path.basename(db_path_v2)),
+            ]
+            for p in candidate_paths_v2:
+                if os.path.exists(p):
+                    resolved_db_path = p
+                    break
+        if not resolved_db_path:
+            print(f"[VectorStore] Charaka master DB not found in any candidate path; tried: {candidate_paths}")
             return []
+        db_path = resolved_db_path
 
         import sqlite3
 
