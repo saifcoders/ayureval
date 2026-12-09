@@ -21,10 +21,10 @@ COPY backend/app ./app
 COPY backend/data ./data
 
 # Copy root-level backend modules needed by verification.py (imported as top-level modules)
-COPY backend/siddhanta_kosha_loader.py ./app/siddhanta_kosha_loader.py
-COPY backend/entity_resolver.py ./app/entity_resolver.py
-COPY backend/model_guardrails.py ./app/model_guardrails.py
-COPY backend/gemini_grounding.py ./app/gemini_grounding.py
+COPY backend/siddhanta_kosha_loader.py ./siddhanta_kosha_loader.py
+COPY backend/entity_resolver.py ./entity_resolver.py
+COPY backend/model_guardrails.py ./model_guardrails.py
+COPY backend/gemini_grounding.py ./gemini_grounding.py
 
 # Copy entrypoint script
 COPY backend/docker-entrypoint.sh ./docker-entrypoint.sh
