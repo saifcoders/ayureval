@@ -1,12 +1,11 @@
 # ==============================================================================
-# AyurEval (COGNEXA) / Pramiti - Comprehensive .gitignore
+# AyurEval (COGNEXA) / Pramiti - Root .gitignore
 # ==============================================================================
 
-# Environment Variables & Secrets (Keep .env.example)
+# Environment Variables & Secrets (Keep .env.example committed)
 .env
 .env.*
-!.env.example
-*.env
+!**.env.example
 *.env.backup
 *.env.local
 
@@ -26,6 +25,7 @@ cloudflared.exe
 *.so
 *.dylib
 *.bin
+*.gguf
 
 # Logs & Diagnostics
 *.log
@@ -46,13 +46,20 @@ frontend/dist/
 dist-ssr/
 *.local
 
-# Vector Store Cache & Databases (Raw canonical texts in data/ are preserved)
+# Vector Store Cache & Databases
+# Ignore ChromaDB runtime cache (regenerated at deploy) and generic sqlite
+# caches, but TRACK the small read-only canonical SQLite databases in Git:
 data/chroma/
 backend/data/chroma/
 **/data/chroma/
-*.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
+# Negate: track the small canonical SQLite DBs (<5 MB each) in Git
+!backend/data/niimh_nighantu.db
+!backend/data/provenance.db
+!data/provenance.db
+# Ignore user-generated sqlite caches (not the canonical ones above)
+*.sqlite3
 *.sqlite
 
 # Python Bytecode, Caches & Testing
@@ -76,3 +83,8 @@ desktop.ini
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# Deployment artifacts
+.vercel/
+.railway/
+.render/

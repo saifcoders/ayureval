@@ -71,7 +71,7 @@ export const getFallbackVerificationReport = (sourceLabel, answerText) => ({
   overall_summary:
     'AyurEval audit complete: Found 1 fully verified canonical claim supported by Charaka Samhita with authoritative Chakrapani Datta commentary; 1 partially supported claim lacking sufficient modern clinical trial evidence; and 1 critical hallucination with a fabricated citation ("Sutrasthana 12/99") referencing a non-existent verse.',
   limitations: [
-    'Classical textual support in the Brihat Trayi (Charaka, Sushruta, Ashtanga Hridaya) does not equate to modern clinical efficacy or regulatory approval.',
+    'Classical textual support in the NIIMH 28-Book Classical Corpus (Charaka, Sushruta, Ashtanga Hridaya, Nighantus, Koshas) does not equate to modern clinical efficacy or regulatory approval.',
     'Modern biomedical evidence correlates phytochemical analogs and clinical trials where available; empirical gaps remain for multi-herb classical formulations.',
     'Automated shloka verification analyzes digitized Sanskrit corpora; textual validation should complement, not replace, clinical evaluation by a registered Ayurvedic physician.',
   ],

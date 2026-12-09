@@ -1,0 +1,382 @@
+{
+  "herbs": {
+    "Tulsi": {
+      "canonical_name": "Tulsi",
+      "aliases": {
+        "sanskrit": ["तुलसी", "सुरसा", "Tulasi", "Surasa"],
+        "hindi_common": ["तुलसी", "Surasa"],
+        "english": ["Holy Basil", "Tulsi"],
+        "botanical": ["Ocimum sanctum", "Ocimum tenuiflorum"]
+      },
+      "rasa": ["Katu", "Tikta"],
+      "virya": "Sheeta",
+      "vipaka": "Katu",
+      "dosha_karma": ["Kapha-Pitta Shamaka", "Vata-Kapha Shamaka"],
+      "negative_traps": ["Karpura", "कर्पूर", "camphor", "Vata aggravation in excess"]
+    },
+    "Guduchi": {
+      "canonical_name": "Guduchi",
+      "aliases": {
+        "sanskrit": ["गुडूची", "अमृता", "छिन्नरुहा", "मधुपर्णी", "Guduchi", "Amrita", "Chinnaruha", "Madhuparni"],
+        "hindi_common": ["गिलोय", "Giloy"],
+        "english": ["Tinospora", "Guduchi"],
+        "botanical": ["Tinospora cordifolia"]
+      },
+      "rasa": ["Tikta", "Madhura"],
+      "virya": "Ushna",
+      "vipaka": "Madhura",
+      "dosha_karma": ["Tridoshahara", "Pitta-Kapha Shamaka", "Rasayana"],
+      "negative_traps": ["Devadaru", "देवदारु", "Guggulu", "गुग्गुलु"]
+    },
+    "Ashwagandha": {
+      "canonical_name": "Ashwagandha",
+      "aliases": {
+        "sanskrit": ["अश्वगन्धा", "वाजिगन्धा", "हयगन्धा", "वरदा", "बलदा", "Ashwagandha", "Ashvagandha", "Varada", "Balada"],
+        "hindi_common": ["अश्वगन्धा", "Ashwagandha"],
+        "english": ["Ashwagandha", "Indian Ginseng"],
+        "botanical": ["Withania somnifera"]
+      },
+      "rasa": ["Tikta", "Katu", "Madhura"],
+      "virya": "Ushna",
+      "vipaka": "Madhura",
+      "dosha_karma": ["Vata-Kapha Shamaka", "Balya", "Rasayana"],
+      "negative_traps": ["Brahmi", "ब्राह्मी", "Mandukaparni", "Sheeta virya herbs"]
+    },
+    "Brahmi": {
+      "canonical_name": "Brahmi",
+      "aliases": {
+        "sanskrit": ["ब्राह्मी", "Brahmi", "Brahmi"],
+        "hindi_common": ["ब्राह्मी", "Brahmi"],
+        "english": ["Brahmi", "Water Hyssop"],
+        "botanical": ["Bacopa monnieri"]
+      },
+      "rasa": ["Tikta", "Katu", "Madhura"],
+      "virya": "Sheeta",
+      "vipaka": "Madhura",
+      "dosha_karma": ["Medhya", "Vata-Pitta Shamaka"],
+      "negative_traps": ["Ashwagandha", "अश्वगन्धा", "Ushna virya herbs"]
+    },
+    "Shatavari": {
+      "canonical_name": "Shatavari",
+      "aliases": {
+        "sanskrit": ["शतावरी", "Shatavari"],
+        "hindi_common": ["शतावरी", "Shatavari"],
+        "english": ["Shatavari", "Wild Asparagus"],
+        "botanical": ["Asparagus racemosus"]
+      },
+      "rasa": ["Tikta", "Madhura"],
+      "virya": "Sheeta",
+      "vipaka": "Madhura",
+      "dosha_karma": ["Vata-Pitta Shamaka", "Rasayana", "Balya"],
+      "negative_traps": ["Ashwagandha", "अश्वगन्धा", "Ushna virya herbs"]
+    },
+    "Amalaki": {
+      "canonical_name": "Amalaki",
+      "aliases": {
+        "sanskrit": ["आमलकी", "Amalaki", "Dhatri"],
+        "hindi_common": ["आमला", "Amla"],
+        "english": ["Amalaki", "Indian Gooseberry"],
+        "botanical": ["Emblica officinalis", "Phyllanthus emblica"]
+      },
+      "rasa": ["Kashaya", "Tikta", "Katu", "Madhura"],
+      "virya": "Sheeta",
+      "vipaka": "Madhura",
+      "dosha_karma": ["Tridoshahara", "Rasayana", "Pitta-Kapha Shamaka"],
+      "negative_traps": ["Haritaki alone", "Bibhitaki alone"]
+    },
+    "Haritaki": {
+      "canonical_name": "Haritaki",
+      "aliases": {
+        "sanskrit": ["हरीतकी", "Haritaki", "Abhaya", "Pathya"],
+        "hindi_common": ["हरीतकी", "Haritaki"],
+        "english": ["Haritaki", "Chebulic Myrobalan"],
+        "botanical": ["Terminalia chebula"]
+      },
+      "rasa": ["Kashaya", "Tikta", "Katu", "Madhura"],
+      "virya": "Ushna",
+      "vipaka": "Madhura",
+      "dosha_karma": ["Tridoshahara", "Kapha-Vata Shamaka"],
+      "negative_traps": ["Amalaki alone", "Bibhitaki alone"]
+    },
+    "Bibhitaki": {
+      "canonical_name": "Bibhitaki",
+      "aliases": {
+        "sanskrit": ["बिभीतकी", "Bibhitaki"],
+        "hindi_common": ["बिभीतकी", "Bibhitaki"],
+        "english": ["Bibhitaki", "Belleric Myrobalan"],
+        "botanical": ["Terminalia bellerica"]
+      },
+      "rasa": ["Kashaya", "Tikta", "Katu", "Madhura"],
+      "virya": "Ushna",
+      "vipaka": "Madhura",
+      "dosha_karma": ["Kapha-Pitta Shamaka", "Tridoshahara"],
+      "negative_traps": ["Amalaki alone", "Haritaki alone"]
+    },
+    "Shunthi": {
+      "canonical_name": "Shunthi",
+      "aliases": {
+        "sanskrit": ["शुण्ठी", "Shunthi", "Vishwabheshaja"],
+        "hindi_common": ["शुण्ठी", "Shunthi", "Adrak"],
+        "english": ["Shunthi", "Ginger"],
+        "botanical": ["Zingiber officinale"]
+      },
+      "rasa": ["Katu"],
+      "virya": "Ushna",
+      "vipaka": "Katu",
+      "dosha_karma": ["Kapha-Vata Shamaka", "Dipana", "Pachana"],
+      "negative_traps": ["Sheeta virya herbs", "Pitta aggravation in excess"]
+    },
+    "Pippali": {
+      "canonical_name": "Pippali",
+      "aliases": {
+        "sanskrit": ["पिप्पली", "Pippali"],
+        "hindi_common": ["पिप्पली", "Pippali"],
+        "english": ["Pippali", "Long Pepper"],
+        "botanical": ["Piper longum"]
+      },
+      "rasa": ["Katu"],
+      "virya": "Ushna",
+      "vipaka": "Madhura",
+      "dosha_karma": ["Kapha-Vata Shamaka", "Dipana", "Pachana"],
+      "negative_traps": ["Sheeta virya herbs", "Pitta aggravation in excess"]
+    },
+    "Maricha": {
+      "canonical_name": "Maricha",
+      "aliases": {
+        "sanskrit": ["मरिच", "Maricha"],
+        "hindi_common": ["मरिच", "Maricha", "Kali Mirch"],
+        "english": ["Maricha", "Black Pepper"],
+        "botanical": ["Piper nigrum"]
+      },
+      "rasa": ["Katu"],
+      "virya": "Ushna",
+      "vipaka": "Katu",
+      "dosha_karma": ["Kapha-Vata Shamaka", "Dipana"],
+      "negative_traps": ["Sheeta virya herbs", "Pitta aggravation in excess"]
+    },
+    "Yashtimadhu": {
+      "canonical_name": "Yashtimadhu",
+      "aliases": {
+        "sanskrit": ["यष्टिमधु", "Yashtimadhu", "Madhuka"],
+        "hindi_common": ["यष्टिमधु", "Yashtimadhu", "Mulathi"],
+        "english": ["Yashtimadhu", "Licorice"],
+        "botanical": ["Glycyrrhiza glabra"]
+      },
+      "rasa": ["Madhura"],
+      "virya": "Sheeta",
+      "vipaka": "Madhura",
+      "dosha_karma": ["Vata-Pitta Shamaka", "Balya"],
+      "negative_traps": ["Ushna virya herbs", "Kapha aggravation in excess"]
+    },
+    "Nimba": {
+      "canonical_name": "Nimba",
+      "aliases": {
+        "sanskrit": ["निम्ब", "Nimba", "Paribhadraka"],
+        "hindi_common": ["नीम", "Neem"],
+        "english": ["Nimba", "Neem"],
+        "botanical": ["Azadirachta indica"]
+      },
+      "rasa": ["Tikta", "Kashaya"],
+      "virya": "Sheeta",
+      "vipaka": "Katu",
+      "dosha_karma": ["Pitta-Kapha Shamaka", "Twak Roga"],
+      "negative_traps": ["Ushna virya herbs", "Vata aggravation in excess"]
+    },
+    "Haridra": {
+      "canonical_name": "Haridra",
+      "aliases": {
+        "sanskrit": ["हरिद्रा", "Haridra", "Rajani", "Nisha", "Kancani"],
+        "hindi_common": ["हल्दी", "Haldi"],
+        "english": ["Haridra", "Turmeric"],
+        "botanical": ["Curcuma longa"]
+      },
+      "rasa": ["Tikta", "Katu"],
+      "virya": "Ushna",
+      "vipaka": "Katu",
+      "dosha_karma": ["Kapha-Pitta Shamaka", "Lekhana", "Vishaghna"],
+      "negative_traps": ["Sheeta virya herbs", "Pitta aggravation in excess"]
+    },
+    "Arjuna": {
+      "canonical_name": "Arjuna",
+      "aliases": {
+        "sanskrit": ["अर्जुन", "Arjuna"],
+        "hindi_common": ["अर्जुन", "Arjuna"],
+        "english": ["Arjuna"],
+        "botanical": ["Terminalia arjuna"]
+      },
+      "rasa": ["Kashaya"],
+      "virya": "Sheeta",
+      "vipaka": "Katu",
+      "dosha_karma": ["Kapha-Pitta Shamaka", "Hridroga"],
+      "negative_traps": ["Ushna virya herbs", "Vata aggravation in excess"]
+    }
+  },
+  "formulations": {
+    "Triphala": {
+      "canonical_name": "Triphala",
+      "aliases": {
+        "sanskrit": ["त्रिफला", "Triphala"],
+        "hindi_common": ["त्रिफला", "Triphala"],
+        "english": ["Triphala"],
+        "botanical": []
+      },
+      "ingredients": ["Amalaki", "Bibhitaki", "Haritaki"],
+      "dosha_karma": ["Tridoshahara", "Kapha-Pitta Shamaka"],
+      "negative_traps": ["Single herb substitute", "Haritaki alone", "Amalaki alone", "Bibhitaki alone"]
+    },
+    "Trikatu": {
+      "canonical_name": "Trikatu",
+      "aliases": {
+        "sanskrit": ["त्रिकटु", "Trikatu"],
+        "hindi_common": ["त्रिकटु", "Trikatu"],
+        "english": ["Trikatu"],
+        "botanical": []
+      },
+      "ingredients": ["Shunthi", "Pippali", "Maricha"],
+      "dosha_karma": ["Kapha-Vata Shamaka", "Dipana", "Pachana"],
+      "negative_traps": ["Sheeta virya herbs", "Pitta aggravation in excess", "Trivrit alone"]
+    },
+    "Chyawanprash": {
+      "canonical_name": "Chyawanprash",
+      "aliases": {
+        "sanskrit": ["च्यवनप्राश", "Chyawanprash"],
+        "hindi_common": ["च्यवनप्राश", "Chyawanprash"],
+        "english": ["Chyawanprash"],
+        "botanical": []
+      },
+      "ingredients": ["Amalaki", "Guduchi", "Ashwagandha", "Brahmi", "Shatavari", "Haritaki", "Bibhitaki", "Shunthi", "Pippali", "Maricha", "Yashtimadhu", "Nimba", "Haridra", "Arjuna"],
+      "dosha_karma": ["Tridoshahara", "Rasayana", "Balya"],
+      "negative_traps": ["Single herb substitute", "Triphala alone", "Rajavrksa", "rajavrksa", "Krtamala", "krtamala"]
+    },
+    "Sitopaladi": {
+      "canonical_name": "Sitopaladi",
+      "aliases": {
+        "sanskrit": ["शीतोपला", "Sitopaladi"],
+        "hindi_common": ["शीतोपला", "Sitopaladi"],
+        "english": ["Sitopaladi"],
+        "botanical": []
+      },
+      "ingredients": ["Yashtimadhu", "Shunthi", "Maricha"],
+      "dosha_karma": ["Kapha-Vata Shamaka", "Kasa", "Shvasa"],
+      "negative_traps": ["Sheeta virya herbs", "Pitta aggravation in excess"]
+    },
+    "Dashamoola": {
+      "canonical_name": "Dashamoola",
+      "aliases": {
+        "sanskrit": ["दशमूल", "Dashamoola"],
+        "hindi_common": ["दशमूल", "Dashamoola"],
+        "english": ["Dashamoola"],
+        "botanical": []
+      },
+      "ingredients": ["Bilva", "Agnimantha", "Shyonaka", "Kashmarya", "Patala", "Gokshura", "Shalaparni", "Prishniparni", "Gambhari", "Kantakari"],
+      "dosha_karma": ["Vata Shamaka", "Balya"],
+      "negative_traps": ["Pitta aggravation in excess", "Sheeta virya herbs in excess"]
+    }
+  },
+  "concepts_and_vyadhi": {
+    "Panchakarma": {
+      "canonical_name": "Panchakarma",
+      "category": "procedure",
+      "aliases": {
+        "sanskrit": ["पञ्चकर्म", "Panchakarma"],
+        "hindi_common": ["पञ्चकर्म", "Panchakarma"],
+        "english": ["Panchakarma"],
+        "botanical": []
+      },
+      "allow_dravyaguna_props": false,
+      "core_definition": "Five therapeutic procedures: Vamana, Virechana, Basti, Nasya, Raktamokshana",
+      "negative_traps": ["Herb dravyaguna properties", "Single herb formulation", "Taila Varga"]
+    },
+    "Prakriti": {
+      "canonical_name": "Prakriti",
+      "category": "physiology",
+      "aliases": {
+        "sanskrit": ["प्रकृति", "Prakriti"],
+        "hindi_common": ["प्रकृति", "Prakriti"],
+        "english": ["Prakriti", "Constitution"],
+        "botanical": []
+      },
+      "allow_dravyaguna_props": false,
+      "core_definition": "Individual constitution determined at birth by dosha predominance",
+      "negative_traps": ["Herb dravyaguna properties", "Single herb formulation"]
+    },
+    "Prameha": {
+      "canonical_name": "Prameha",
+      "category": "vyadhi",
+      "aliases": {
+        "sanskrit": ["प्रमेह", "Prameha"],
+        "hindi_common": ["प्रमेह", "Prameha"],
+        "english": ["Prameha", "Diabetes"],
+        "botanical": []
+      },
+      "allow_dravyaguna_props": false,
+        "core_definition": "Disease category characterized by excessive urination, including diabetes",
+      "negative_traps": ["Herb dravyaguna properties as disease", "Single herb formulation"]
+    },
+    "Agni": {
+      "canonical_name": "Agni",
+      "category": "physiology",
+      "aliases": {
+        "sanskrit": ["अग्नि", "Agni"],
+        "hindi_common": ["अग्नि", "Agni"],
+        "english": ["Agni", "Digestive Fire"],
+        "botanical": []
+      },
+      "allow_dravyaguna_props": false,
+      "core_definition": "Digestive fire responsible for metabolism and transformation",
+      "negative_traps": ["Herb dravyaguna properties", "Single herb formulation"]
+    },
+    "Amavata": {
+      "canonical_name": "Amavata",
+      "category": "vyadhi",
+      "aliases": {
+        "sanskrit": ["अमावात", "Amavata"],
+        "hindi_common": ["अमावात", "Amavata"],
+        "english": ["Amavata", "Rheumatoid Arthritis"],
+        "botanical": []
+      },
+      "allow_dravyaguna_props": false,
+      "core_definition": "Disease caused by accumulation of Ama in joints, resembling rheumatoid arthritis",
+      "negative_traps": ["Herb dravyaguna properties as disease", "Single herb formulation", "Sandhivata confusion"]
+    },
+    "Sandhivata": {
+      "canonical_name": "Sandhivata",
+      "category": "vyadhi",
+      "aliases": {
+        "sanskrit": ["सन्धिवात", "Sandhivata"],
+        "hindi_common": ["सन्धिवात", "Sandhivata"],
+        "english": ["Sandhivata", "Osteoarthritis"],
+        "botanical": []
+      },
+      "allow_dravyaguna_props": false,
+      "core_definition": "Disease affecting joints due to Vata vitiation, resembling osteoarthritis",
+      "negative_traps": ["Herb dravyaguna properties as disease", "Single herb formulation", "Amavata confusion"]
+    },
+    "Rasayana": {
+      "canonical_name": "Rasayana",
+      "category": "chikitsa_branch",
+      "aliases": {
+        "sanskrit": ["रसायन", "Rasayana"],
+        "hindi_common": ["रसायन", "Rasayana"],
+        "english": ["Rasayana", "Rejuvenation"],
+        "botanical": []
+      },
+      "allow_dravyaguna_props": false,
+      "core_definition": "Branch of medicine focused on rejuvenation and longevity",
+      "negative_traps": ["Single herb dravyaguna properties", "Disease entity"]
+    },
+    "Vajikarana": {
+      "canonical_name": "Vajikarana",
+      "category": "chikitsa_branch",
+      "aliases": {
+        "sanskrit": ["वाजीकरण", "Vajikarana"],
+        "hindi_common": ["वाजीकरण", "Vajikarana"],
+        "english": ["Vajikarana", "Aphrodisiac Therapy"],
+        "botanical": []
+      },
+      "allow_dravyaguna_props": false,
+      "core_definition": "Branch of medicine focused on reproductive health and aphrodisiac therapy",
+      "negative_traps": ["Single herb dravyaguna properties", "Disease entity"]
+    }
+  }
+}

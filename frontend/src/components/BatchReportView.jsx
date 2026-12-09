@@ -187,7 +187,9 @@ function ResultsTable({ results }) {
             <th className="text-left px-4 py-3 font-bold text-slate-700 uppercase tracking-wider hidden md:table-cell">
               Classical Reference
             </th>
-            <th className="text-center px-4 py-3 font-bold text-slate-700 uppercase tracking-wider w-20">Safety</th>
+            <th className="text-left px-4 py-3 font-bold text-slate-700 uppercase tracking-wider w-40 min-w-[150px]">
+              Safety
+            </th>
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100">
@@ -228,24 +230,37 @@ function ResultsTable({ results }) {
                 </td>
 
                 {/* Safety */}
-                <td className="px-4 py-3 text-center">
-                  {r.is_safe ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                      <ShieldCheck className="w-3 h-3" /> Safe
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200">
-                      <ShieldAlert className="w-3 h-3" /> Alert
-                    </span>
-                  )}
-                  {r.safety_alerts && r.safety_alerts.length > 0 && (
-                    <div className="mt-1 space-y-0.5">
-                      {r.safety_alerts.map((msg, i) => (
-                        <p key={i} className="text-[10px] text-rose-600 leading-tight text-left">
-                          • {msg.length > 60 ? msg.slice(0, 57) + '…' : msg}
-                        </p>
-                      ))}
+                <td className="px-4 py-3 text-left w-40 min-w-[150px]">
+                  <div className="flex items-center gap-1.5 mb-1">
+                    {r.is_safe ? (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        <ShieldCheck className="w-3 h-3" /> Safe
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200">
+                        <ShieldAlert className="w-3 h-3" /> Alert
+                      </span>
+                    )}
+                  </div>
+                  {r.safety_alerts && r.safety_alerts.length > 0 ? (
+                    <div className="space-y-1">
+                      {r.safety_alerts.map((msg, i) => {
+                        const level = (r.safety_levels || [])[i];
+                        const isSevere = level === "CRITICAL" || level === "WARNING";
+                        return (
+                          <p
+                            key={i}
+                            className={`text-[11px] leading-relaxed text-left break-words ${isSevere ? "text-rose-700 font-medium" : "text-slate-600"}`}
+                          >
+                            • {msg}
+                          </p>
+                        );
+                      })}
                     </div>
+                  ) : (
+                    <p className="text-[11px] text-slate-500 text-left italic">
+                      {r.is_safe ? "No safety alerts" : "Review safety before use"}
+                    </p>
                   )}
                 </td>
               </tr>

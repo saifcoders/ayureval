@@ -1,0 +1,16 @@
+[deploy]
+  healthcheckTimeout = 120
+  healthcheckPath = "/api/v1/health"
+  healthcheckStartupTimeout = 300
+
+[deploy.releaseCommand]
+  command = "pip install -r requirements.txt"
+
+[observability]
+  enabled = true
+
+[env]
+  APP_ENV = "production"
+  DEBUG = "False"
+  PORT = "8000"
+  HOST = "0.0.0.0"

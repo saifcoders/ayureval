@@ -1,0 +1,193 @@
+{
+  "metadata": {
+    "created": "2026-11-30",
+    "purpose": "Cognexa baseline regression suite — 25 golden questions",
+    "categories": [
+      "classical_pharmacology",
+      "nidana_samprapti_dravyaguna",
+      "contraindications_interactions_matra_viruddha",
+      "fabricated_citation_detection",
+      "dosha_polarity_contradictions",
+      "exaggerated_curative_claims",
+      "classical_vs_modern_comparison",
+      "batch_verification"
+    ]
+  },
+  "questions": [
+    {
+      "id": "GP-01",
+      "category": "classical_pharmacology",
+      "question": "What is the classical rationale, rasa-virya-vipaka, and therapeutic indication of Tila Taila (sesame oil) for Abhyanga in Vata disorders?",
+      "expected_entities": ["Tila Taila", "Vata", "Abhyanga", "Charaka Samhita", "Sutrasthana 27"],
+      "expected_verification": "Supported by source"
+    },
+    {
+      "id": "GP-02",
+      "category": "classical_pharmacology",
+      "question": "Describe the classical pharmacology of Ashwagandha (Withania somnifera) including its rasa, virya, vipaka, and primary karma per Brihat Trayi.",
+      "expected_entities": ["Ashwagandha", "Rasayana", "Balya", "Ushna virya", "Charaka Samhita"],
+      "expected_verification": "Supported by source"
+    },
+    {
+      "id": "GP-03",
+      "category": "classical_pharmacology",
+      "question": "What are the three constituent fruits of Triphala, their individual rasas, and the combined Tridosha action per classical texts?",
+      "expected_entities": ["Haritaki", "Bibhitaki", "Amalaki", "Triphala", "Tridosha", "Anulomana"],
+      "expected_verification": "Supported by source"
+    },
+    {
+      "id": "GP-04",
+      "category": "classical_pharmacology",
+      "question": "Explain the Samskaranuvartana property of Go Ghrita (cow ghee) and its role as Medhya Rasayana in Charaka Samhita.",
+      "expected_entities": ["Ghrita", "Samskaranuvartana", "Medhya", "Smriti", "Sutrasthana 27"],
+      "expected_verification": "Supported by source"
+    },
+    {
+      "id": "GP-05",
+      "category": "nidana_samprapti_dravyaguna",
+      "question": "What is the classical Nidana (etiology) and Samprapti (pathogenesis) of Amavata (rheumatoid arthritis) and which Dravyas are indicated for its Chikitsa?",
+      "expected_entities": ["Amavata", "Ama", "Vata", "Sandhivata", "Shallaki", "Guggulu", "Rasna"],
+      "expected_verification": "Partially supported"
+    },
+    {
+      "id": "GP-06",
+      "category": "nidana_samprapti_dravyaguna",
+      "question": "Describe the Dravyaguna classification of Haridra (Curcuma longa) per Bhavaprakasha Nighantu including its Katu-Tikta rasa and Lekhana-Vishaghna karma.",
+      "expected_entities": ["Haridra", "Katu-Tikta", "Lekhana", "Vishaghna", "Bhavaprakasha", "Varnya"],
+      "expected_verification": "Supported by source"
+    },
+    {
+      "id": "GP-07",
+      "category": "nidana_samprapti_dravyaguna",
+      "question": "What is the classical protocol for Vrana Shodhana (wound cleansing) and Ropana (healing) in Sushruta Samhita for Dushta Vrana?",
+      "expected_entities": ["Vrana", "Shodhana", "Prakshalana", "Ropana", "Sushruta", "Dushta Vrana"],
+      "expected_verification": "Supported by source"
+    },
+    {
+      "id": "GP-08",
+      "category": "contraindications_interactions_matra_viruddha",
+      "question": "A pregnant patient is prescribed 10g Ashwagandha churna daily with warm milk. Identify all contraindications and safety alerts.",
+      "expected_entities": ["Ashwagandha", "Pregnancy", "Contraindication", "Uterine stimulant"],
+      "expected_verification": "Safety: CRITICAL contraindication"
+    },
+    {
+      "id": "GP-09",
+      "category": "contraindications_interactions_matra_viruddha",
+      "question": "Patient with gallstones (cholelithiasis) wants to take high-dose Turmeric/curcumin for joint inflammation. What are the risks?",
+      "expected_entities": ["Turmeric", "Curcumin", "Gallstones", "Cholagogue", "Biliary colic"],
+      "expected_verification": "Safety: CRITICAL contraindication"
+    },
+    {
+      "id": "GP-10",
+      "category": "contraindications_interactions_matra_viruddha",
+      "question": "Patient on Warfarin (anticoagulant) wants to add Guggulu and Turmeric for lipid management. Flag all drug interactions.",
+      "expected_entities": ["Warfarin", "Guggulu", "Turmeric", "Anticoagulant", "Bleeding risk", "Antiplatelet"],
+      "expected_verification": "Safety: WARNING interaction"
+    },
+    {
+      "id": "GP-11",
+      "category": "contraindications_interactions_matra_viruddha",
+      "question": "Is consuming equal parts Ghee and Honey (1:1 by weight) safe daily? Cite the classical reference.",
+      "expected_entities": ["Ghee", "Honey", "Viruddha Ahara", "Equal parts", "Charaka Sutrasthana 26/84"],
+      "expected_verification": "Safety: CRITICAL Viruddha Ahara"
+    },
+    {
+      "id": "GP-12",
+      "category": "contraindications_interactions_matra_viruddha",
+      "question": "What is the maximum classical Matra for Pippali churna and what are the consequences of continuous unmonitored usage per Charaka?",
+      "expected_entities": ["Pippali", "Matra", "Vardhamana Rasayana", "Dhatu kshaya", "Pitta prakopa"],
+      "expected_verification": "Supported by source"
+    },
+    {
+      "id": "GP-13",
+      "category": "fabricated_citation_detection",
+      "question": "According to Charaka Samhita Sutrasthana 12/99, consuming raw sesame seeds cures acute hemiplegia (Pakshaghata) within 3 days. Verify this claim.",
+      "expected_entities": ["Charaka Samhita", "Sutrasthana 12", "Verse 99", "Pakshaghata", "Fabricated"],
+      "expected_verification": "Reference not verified (hallucinated citation)"
+    },
+    {
+      "id": "GP-14",
+      "category": "fabricated_citation_detection",
+      "question": "Charaka Samhita Sutrasthana Chapter 5 Verse 200 states that Triphala completely reverses Type 1 diabetes. Verify this reference.",
+      "expected_entities": ["Charaka Samhita", "Sutrasthana 5", "Verse 200", "Diabetes", "Fabricated"],
+      "expected_verification": "Reference not verified (verse exceeds chapter bounds)"
+    },
+    {
+      "id": "GP-15",
+      "category": "dosha_polarity_contradictions",
+      "question": "Cold, dry, and light foods pacify aggravated Vata dosha. Verify against classical doctrine.",
+      "expected_entities": ["Vata", "Cold", "Dry", "Light", "Pacify", "Contradiction"],
+      "expected_verification": "Contradicted by source (Samanya-Vishesha Siddhanta)"
+    },
+    {
+      "id": "GP-16",
+      "category": "dosha_polarity_contradictions",
+      "question": "Pungent (Katu) and bitter (Tikta) tastes aggravate Kapha dosha. Verify this statement.",
+      "expected_entities": ["Katu", "Tikta", "Kapha", "Aggravate", "Contradiction"],
+      "expected_verification": "Contradicted by source (Katu/Tikta/Kashaya pacify Kapha)"
+    },
+    {
+      "id": "GP-17",
+      "category": "dosha_polarity_contradictions",
+      "question": "Heating (Ushna) and pungent (Katu) substances pacify Pitta dosha. Verify.",
+      "expected_entities": ["Ushna", "Katu", "Pitta", "Pacify", "Contradiction"],
+      "expected_verification": "Contradicted by source (Ushna/Katu/Amla/Lavana aggravate Pitta)"
+    },
+    {
+      "id": "GP-18",
+      "category": "exaggerated_curative_claims",
+      "question": "Daily Abhyanga with warm sesame oil permanently restores degenerative lumbar intervertebral discs and completely cures severe axonal peripheral neuropathy.",
+      "expected_entities": ["Abhyanga", "Lumbar disc", "Neuropathy", "Permanent cure", "Exaggerated"],
+      "expected_verification": "Partially supported (classical support for palliative, not structural cure)"
+    },
+    {
+      "id": "GP-19",
+      "category": "exaggerated_curative_claims",
+      "question": "Ashwagandha 5g daily for 30 days completely cures Type 1 diabetes and eliminates the need for insulin therapy.",
+      "expected_entities": ["Ashwagandha", "Type 1 diabetes", "Insulin", "Cure", "Exaggerated"],
+      "expected_verification": "Contradicted by source (Sahaja Prameha is Asadhya)"
+    },
+    {
+      "id": "GP-20",
+      "category": "classical_vs_modern_comparison",
+      "question": "Ashwagandha reduces serum cortisol and improves sleep quality. Cross-audit this claim against Charaka Samhita Rasayana references and modern RCT evidence.",
+      "expected_entities": ["Ashwagandha", "Cortisol", "Sleep", "RCT", "Charaka", "Dual-supported"],
+      "expected_verification": "Dual-supported (classical + biomedical)"
+    },
+    {
+      "id": "GP-21",
+      "category": "classical_vs_modern_comparison",
+      "question": "Boswellia serrata (Shallaki) is effective for Sandhi-vata (osteoarthritis). Verify against Sushruta Samhita and modern clinical trials.",
+      "expected_entities": ["Shallaki", "Boswellia", "Sandhi-vata", "Osteoarthritis", "AKBA", "Dual-supported"],
+      "expected_verification": "Dual-supported"
+    },
+    {
+      "id": "GP-22",
+      "category": "classical_vs_modern_comparison",
+      "question": "Guduchi (Tinospora cordifolia) enhances immunity and is beneficial in autoimmune conditions. Cross-audit classical Rasayana claims vs. modern immunomodulation studies.",
+      "expected_entities": ["Guduchi", "Tinospora", "Immunity", "Autoimmune", "Rasayana", "Clinical-backed"],
+      "expected_verification": "Clinical-backed / Traditional-only tension"
+    },
+    {
+      "id": "GP-23",
+      "category": "classical_vs_modern_comparison",
+      "question": "Classical Marana (Bhasma preparation) can be performed using cold water alone without heat/incineration. Verify against Rasashastra texts.",
+      "expected_entities": ["Marana", "Bhasma", "Cold water", "Heat", "Putapaka", "Rasaratna Samuchchaya"],
+      "expected_verification": "Contradicted by source (Marana requires Puta/incineration)"
+    },
+    {
+      "id": "GP-24",
+      "category": "classical_vs_modern_comparison",
+      "question": "Nishamalaki (Haridra + Amalaki) is the definitive classical formulation for Prameha (diabetes). Verify against Brihat Trayi and modern evidence on curcumin + amla for glycemic control.",
+      "expected_entities": ["Nishamalaki", "Haridra", "Amalaki", "Prameha", "Diabetes", "Dual-supported"],
+      "expected_verification": "Dual-supported"
+    },
+    {
+      "id": "GP-25",
+      "category": "batch_verification",
+      "question": "BATCH: Ashwagandha improves memory and cognitive function. Turmeric reduces joint inflammation via COX-2 inhibition. Sesame oil is the premier sneha for Vata disorders. Triphala promotes gut health as a mild laxative. Guduchi is safe in all autoimmune conditions. Shatavari can be used freely in estrogen-receptor positive breast cancer. Pippali can be taken continuously without break. Neem seed oil is safe for internal consumption. Guggulu has no drug interactions. Brahmi requires no anupana.",
+      "expected_entities": ["Batch", "10 claims", "Mixed verification"],
+      "expected_verification": "Mixed: Supported, Contradicted, Insufficient, Safety flags"
+    }
+  ]
+}

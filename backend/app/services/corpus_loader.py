@@ -10,11 +10,14 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 from bs4 import BeautifulSoup
 import httpx
 
 from app.services.vector_store import ClassicalAyurvedicText, vector_store
+from app.services.provenance import source_registry
 
 
 class CorpusIngestionResult:
@@ -190,6 +193,100 @@ def _generate_fallback_niimh_items(
     ]
 
 
+def _normalise_search_text(text: str) -> str:
+    """Normalise text for search/embedding using Unicode NFC.
+
+    original_text is preserved untouched. normalised_search_text is:
+    - NFC-normalised (composes Devanagari base + combining marks where possible)
+    - Latin characters lowercased (Devanagari has no case)
+    - Punctuation stripped (except verse delimiters ॥ and |)
+    - Whitespace collapsed
+    """
+    if not text:
+        return ""
+    # NFC: compose base + combining marks (preserves Devanagari anusvara/visarga/matras)
+    text = unicodedata.normalize("NFC", text)
+    # Lowercase Latin portions only (Devanagari is case-less)
+    text = text.lower()
+    # Remove punctuation except Devanagari verse delimiters and whitespace
+    text = re.sub(r"[^\w\s।॥]", " ", text)
+    # Collapse whitespace
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _register_corpus_provenance(texts: List[ClassicalAyurvedicText], source_id: str) -> None:
+    """Register ingested corpus items in provenance database with proper normalization."""
+    try:
+        # Group by source_book for document creation
+        doc_map: Dict[str, List[ClassicalAyurvedicText]] = {}
+        for t in texts:
+            key = t.source_book.lower().replace(" ", "_").replace(".", "")
+            if key not in doc_map:
+                doc_map[key] = []
+            doc_map[key].append(t)
+
+        for source_key, items in doc_map.items():
+            # Map source_book to source_id and passage source_type
+            source_id_map = {
+                "charaka_samhita": ("charaka_samhita", "classical_text"),
+                "sushruta_samhita": ("sushruta_samhita", "classical_text"),
+                "ashtanga_hridaya": ("ashtanga_hridaya", "classical_text"),
+                "bhavaprakasha_nighantu": ("chakrapani_commentary", "nighantu"),
+                "classical_samhita": (source_id, "classical_text"),
+            }
+            resolved_source_id, passage_source_type = source_id_map.get(source_key, (source_id, "classical_text"))
+
+            # Create document (parent-level)
+            doc_id = f"doc_{source_key}_{source_registry.generate_id()}"
+            source_registry.create_document(
+                source_registry.DocumentCreate(
+                    document_id=doc_id,
+                    source_id=resolved_source_id,
+                    corpus_type=source_key,
+                    title=items[0].source_book,
+                    chapter=items[0].chapter,
+                    verse_range=", ".join(set(t.verse_number for t in items)),
+                    language="sanskrit",
+                    chroma_collection="classical_samhitas",
+                )
+            )
+
+            # Create passages with source_type and parent/child links
+            passage_ids = []
+            for chunk_idx, item in enumerate(items):
+                normalised = _normalise_search_text(item.text)
+                passage_id = f"pass_{doc_id}_{chunk_idx}"
+                passage_ids.append(passage_id)
+                source_registry.create_passage(
+                    source_registry.PassageCreate(
+                        passage_id=passage_id,
+                        document_id=doc_id,
+                        chunk_index=chunk_idx,
+                        original_text=item.text,  # preserved untouched
+                        normalised_search_text=normalised,  # NFC normalised
+                        sanskrit_text=item.text,
+                        translation_en=None,
+                        commentary_text=item.commentary,
+                        verse_number=item.verse_number,
+                        embedding_vector_id=None,  # set by vector_store on upsert
+                        chroma_collection="classical_samhitas",
+                        review_status=source_registry.ReviewStatus.PARSED,
+                        source_type=passage_source_type,
+                        page_number=None,
+                        ocr_engine=None,
+                        ocr_confidence=None,
+                        parent_passage_id=None,
+                        child_passage_ids=None,
+                    )
+                )
+
+            # Link passages as siblings within the document (no explicit parent for JSON/TXT)
+            # Children reference the document as implicit parent via document_id
+    except Exception as exc:
+        print(f"[CorpusLoader] Provenance registration failed: {exc}")
+
+
 def ingest_json_corpus(file_path: str) -> CorpusIngestionResult:
     """Reads a local structured .json or .txt file containing classical Ayurvedic verses,
 
@@ -284,6 +381,19 @@ def ingest_json_corpus(file_path: str) -> CorpusIngestionResult:
 
     # Ingest into vector store
     count = vector_store.ingest_classical_texts(texts_to_ingest)
+
+    # Register in provenance database
+    if texts_to_ingest:
+        # Determine source_id from source_book
+        source_id_map = {
+            "charaka samhita": "charaka_samhita",
+            "sushruta samhita": "sushruta_samhita",
+            "ashtanga hridaya": "ashtanga_hridaya",
+            "bhavaprakasha nighantu": "chakrapani_commentary",
+        }
+        source_id = source_id_map.get(source_book_detected.lower(), "charaka_samhita")
+        _register_corpus_provenance(texts_to_ingest, source_id)
+
     citations = [
         f"{t.source_book}, {t.chapter}, Verse {t.verse_number}"
         for t in texts_to_ingest
@@ -298,3 +408,153 @@ def ingest_json_corpus(file_path: str) -> CorpusIngestionResult:
         status="success",
         details=f"Indexed {count} verses from {os.path.basename(file_path)} into ChromaDB.",
     )
+
+
+# ---------------------------------------------------------------------------
+# External sources manifest loader / validator (Phase 3 source-provenance)
+# ---------------------------------------------------------------------------
+
+MANIFEST_PATH = Path(__file__).resolve().parents[2] / "data" / "external_sources_manifest.json"
+
+
+def load_external_sources_manifest(manifest_path: Optional[str | Path] = None) -> Dict[str, Any]:
+    """Load and validate external_sources_manifest.json.
+
+    Returns the parsed manifest dict. Raises FileNotFoundError / ValueError on
+    invalid structure so callers can fail fast without mutating state.
+    """
+    path = Path(manifest_path) if manifest_path else MANIFEST_PATH
+    if not path.exists():
+        raise FileNotFoundError(f"External sources manifest not found: {path}")
+
+    with open(path, encoding="utf-8") as f:
+        manifest = json.load(f)
+
+    if "sources" not in manifest or not isinstance(manifest["sources"], list):
+        raise ValueError(f"Manifest {path} missing 'sources' list")
+
+    valid_source_types = {
+        "classical_text", "nighantu", "research_article", "commentary",
+        "biomedical_live", "biomedical_curated", "safety_guidelines",
+        "web_scraper", "ocr_scan",
+    }
+    valid_statuses = {
+        "Connected", "Searchable", "Retrieved", "Verified", "Unavailable", "Link only",
+    }
+
+    for src in manifest["sources"]:
+        for required in ("source_id", "display_name", "source_type", "base_url",
+                         "access_method", "licence", "permission_basis", "status"):
+            if required not in src:
+                raise ValueError(f"Manifest source missing required field '{required}': {src}")
+        if src["source_type"] not in valid_source_types:
+            raise ValueError(
+                f"Manifest source '{src['source_id']}' has invalid source_type '{src['source_type']}'"
+            )
+        if src["status"] not in valid_statuses:
+            raise ValueError(
+                f"Manifest source '{src['source_id']}' has invalid status '{src['status']}'"
+            )
+        if not isinstance(src.get("enabled_for_retrieval"), bool):
+            raise ValueError(
+                f"Manifest source '{src['source_id']}' enabled_for_retrieval must be bool"
+            )
+
+    return manifest
+
+
+def nighantu_slug_for_letter(letter: str) -> str:
+    """Return the NIIMH E-Nighantu URL slug for a single lowercase letter a–y.
+
+    Letter 'a' maps to 'abhidhanaratnamala' (corrected missing-slash URL).
+    Letters b–y map to 'nighantu<letter>'.
+    """
+    letter = letter.strip().lower()
+    if len(letter) != 1 or not ("a" <= letter <= "y"):
+        raise ValueError(f"Letter must be a single char a–y, got: {letter!r}")
+    if letter == "a":
+        return "abhidhanaratnamala"
+    return f"nighantu{letter}"
+
+
+def log_manifest_fetch_stub(source_entry: Dict[str, Any]) -> Dict[str, Any]:
+    """Build a provenance-safe fetch stub for a NIIMH E-Nighantu / E-Samhita entry.
+
+    Does NOT perform any network I/O. Returns a stub record with:
+      - original_text preserved (placeholder, never modified)
+      - normalised_search_text via NFC normalisation
+      - review_status = "parsed" for link-only NIIMH portals, "needs_review"
+        for research-article sources requiring license verification
+    """
+    import unicodedata as _ud
+
+    source_id = source_entry.get("source_id", "")
+    source_type = source_entry.get("source_type", "")
+    base_url = source_entry.get("base_url", "")
+    category = source_entry.get("category", "")
+
+    # Placeholder original_text — network fetch is out of scope for this stub.
+    original_text = (
+        f"[Link-only stub] {source_entry.get('display_name', source_id)} "
+        f"({base_url}) — content not yet fetched; per-text license verification required."
+    )
+    normalised = _ud.normalize("NFC", original_text).lower()
+    normalised = re.sub(r"[^\w\s।॥]", " ", normalised)
+    normalised = re.sub(r"\s+", " ", normalised).strip()
+
+    # research_article sources need license review before treated as evidence;
+    # NIIMH link-only portals are parsed stubs pending verification.
+    review_status = "needs_review" if source_type == "research_article" else "parsed"
+
+    return {
+        "source_id": source_id,
+        "display_name": source_entry.get("display_name"),
+        "source_type": source_type,
+        "base_url": base_url,
+        "category": category,
+        "permission_basis": source_entry.get("permission_basis"),
+        "original_text": original_text,
+        "normalised_search_text": normalised,
+        "review_status": review_status,
+        "fetch_stub": True,
+        "license_verification_required": True,
+    }
+
+
+def register_manifest_sources_to_provenance(manifest: Optional[Dict[str, Any]] = None) -> int:
+    """Register manifest sources into provenance.db via SourceRegistry.create_source.
+
+    Non-destructive: uses INSERT OR IGNORE semantics in _seed_sources / create_source.
+    Returns count of sources processed.
+    """
+    if manifest is None:
+        manifest = load_external_sources_manifest()
+
+    count = 0
+    for src in manifest.get("sources", []):
+        try:
+            from app.models.provenance import SourceCreate, SourceType, AccessMethod, SourceStatus
+            source_registry.create_source(
+                SourceCreate(
+                    source_id=src["source_id"],
+                    display_name=src["display_name"],
+                    source_type=SourceType(src["source_type"]),
+                    base_url=src["base_url"],
+                    access_method=AccessMethod(src["access_method"]),
+                    licence=src["licence"],
+                    permission_basis=src["permission_basis"],
+                    status=SourceStatus(src["status"]),
+                    enabled_for_retrieval=src["enabled_for_retrieval"],
+                    metadata_json=json.dumps({
+                        "category": src.get("category"),
+                        "letter": src.get("letter"),
+                        "notes": src.get("notes"),
+                        "source": "external_sources_manifest.json",
+                    }),
+                )
+            )
+            count += 1
+        except Exception as exc:
+            print(f"[CorpusLoader] Failed to register manifest source {src.get('source_id')}: {exc}")
+    return count
+

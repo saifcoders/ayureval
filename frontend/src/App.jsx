@@ -55,15 +55,11 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('ask');
 
   // Tab 1 state: Ask a Question
-  const [question, setQuestion] = useState(
-    'What is the classical rationale and therapeutic efficacy of using sesame oil (Tila Taila) for Abhyanga in Vata disorders?'
-  );
+  const [question, setQuestion] = useState('');
 
   // Tab 2 state: Verify Existing Answer
-  const [aiText, setAiText] = useState(
-    'Sesame oil (Tila Taila) is regarded in Ayurveda as the premier oil for mitigating Vata dosha. It possesses unctuous, warming, and strengthening properties that penetrate deeply into the dhatus, relieving joint stiffness and nervous tension during daily Abhyanga.'
-  );
-  const [sourceAiName, setSourceAiName] = useState('ChatGPT-4o');
+  const [aiText, setAiText] = useState('');
+  const [sourceAiName, setSourceAiName] = useState('AyuParam');
 
   // Tab 3 state: Dual Audit
   const [dualText, setDualText] = useState(
@@ -332,20 +328,15 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Brand & Tagline */}
           <div className="flex items-center space-x-3.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-800 to-emerald-700 flex items-center justify-center text-white shadow-sm ring-1 ring-teal-900/10">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
+            <img src="/cognexa-logo.jpeg" alt="Cognexa logo" className="h-10 sm:h-11 w-auto object-contain shrink-0" />
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-xl font-bold tracking-tight text-slate-900">
-                  AyurEval
-                </span>
-                <span className="text-[11px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200/80">
+                <span className="text-xl font-semibold tracking-wide text-slate-900 uppercase">
                   COGNEXA
                 </span>
               </div>
               <p className="text-xs text-slate-500 font-medium">
-                Don't just generate an answer. Verify its evidence.
+                Explore Knowledge. Trace Meaning. Verify Evidence.
               </p>
             </div>
           </div>
@@ -353,40 +344,65 @@ export default function App() {
           {/* Header Action & Badges */}
           <div className="flex items-center space-x-3">
             {/* Canonical Grounding Badges */}
-            <div className="hidden sm:flex items-center space-x-2 text-xs">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 font-medium">
+            <div className="hidden sm:flex items-center space-x-2 text-xs whitespace-nowrap">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 font-medium whitespace-nowrap">
                 <BookOpen className="w-3.5 h-3.5 text-amber-600" />
                 <span>Charaka</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 font-medium">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 font-medium whitespace-nowrap">
                 <BookOpen className="w-3.5 h-3.5 text-blue-600" />
                 <span>Sushruta</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 font-medium">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 font-medium whitespace-nowrap">
                 <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Ashtanga Hridaya</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 font-medium">
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 font-medium whitespace-nowrap hover:border-teal-600 hover:text-teal-800 cursor-pointer transition-all"
+              >
                 <Activity className="w-3.5 h-3.5 text-teal-600" />
                 <span>PubMed</span>
-              </div>
+              </a>
+              <button
+                type="button"
+                onClick={() => setActiveTab('dual')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-medium whitespace-nowrap transition-all ${
+                  activeTab === 'dual'
+                    ? 'bg-teal-900 text-white border-teal-900'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-300'
+                }`}
+              >
+                <Microscope className={`w-3.5 h-3.5 ${activeTab === 'dual' ? 'text-teal-200' : 'text-blue-600'}`} />
+                <span>Dual Audit</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('safety')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-medium whitespace-nowrap transition-all ${
+                  activeTab === 'safety'
+                    ? 'bg-teal-900 text-white border-teal-900'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-300'
+                }`}
+              >
+                <AlertOctagon className={`w-3.5 h-3.5 ${activeTab === 'safety' ? 'text-teal-200' : 'text-rose-600'}`} />
+                <span>Safety &amp; Limitation</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('batch')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-medium whitespace-nowrap transition-all ${
+                  activeTab === 'batch'
+                    ? 'bg-teal-900 text-white border-teal-900'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-300'
+                }`}
+              >
+                <ListChecks className={`w-3.5 h-3.5 ${activeTab === 'batch' ? 'text-teal-200' : 'text-purple-600'}`} />
+                <span>Fact Checking</span>
+              </button>
             </div>
-
-            {/* History Drawer Toggle Button */}
-            <button
-              type="button"
-              onClick={() => setIsHistoryOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs shadow-2xs transition-all hover:border-teal-300"
-              title="View saved session history"
-            >
-              <History className="w-3.5 h-3.5 text-teal-700" />
-              <span>History</span>
-              {historyList.length > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-teal-100 text-teal-800 font-bold border border-teal-200">
-                  {historyList.length}
-                </span>
-              )}
-            </button>
           </div>
         </div>
       </header>
@@ -396,17 +412,17 @@ export default function App() {
       {/* ==================================================================== */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Academic Context Header Card */}
-        <div className="bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+        <div className="bg-gradient-to-r from-teal-950 via-teal-900 to-emerald-950 rounded-3xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
           <div className="relative z-10 max-w-3xl space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-700/60 text-teal-100 text-xs font-semibold border border-teal-500/30">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Source-Aware Verification Engine
+              AI-Powered Ayurveda Knowledge Platform.
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Academic & Canonical Evidence Verification for Ayurveda
+              Explore Knowledge. Verify Evidence.
             </h1>
             <p className="text-sm text-teal-100/90 leading-relaxed font-normal pt-1">
-              Cross-audit AI-generated Ayurvedic statements against the classical <span className="font-semibold text-white">Brihat Trayi</span> (Charaka Samhita, Sushruta Samhita, Ashtanga Hridaya), authoritative traditional bhashyas, and contemporary peer-reviewed biomedical literature.
+              Explore Ayurvedic knowledge and independently verify AI-generated claims using curated classical texts, commentaries, translations and modern scientific literature.
             </p>
           </div>
           {/* Subtle decorative background gradient */}
@@ -466,7 +482,7 @@ export default function App() {
               onClick={() => setActiveTab('ask')}
               className={`flex-1 shrink-0 min-w-[130px] sm:min-w-0 flex items-center justify-center gap-2 py-2.5 sm:py-3 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-semibold transition-all ${
                 activeTab === 'ask'
-                  ? 'bg-white text-teal-950 shadow-xs border border-slate-200/80 font-bold'
+                  ? 'bg-teal-900 text-white shadow-sm font-bold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
               }`}
             >
@@ -479,13 +495,13 @@ export default function App() {
               <span className="md:hidden">Ask</span>
             </button>
 
-            {/* Tab 2: Verify Existing Answer */}
+            {/* Tab 2: Verify an Answer */}
             <button
               type="button"
               onClick={() => setActiveTab('verify')}
               className={`flex-1 shrink-0 min-w-[130px] sm:min-w-0 flex items-center justify-center gap-2 py-2.5 sm:py-3 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-semibold transition-all ${
                 activeTab === 'verify'
-                  ? 'bg-white text-teal-950 shadow-xs border border-slate-200/80 font-bold'
+                  ? 'bg-teal-900 text-white shadow-sm font-bold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
               }`}
             >
@@ -494,65 +510,8 @@ export default function App() {
                   activeTab === 'verify' ? 'text-teal-700' : 'text-slate-400'
                 }`}
               />
-              <span className="hidden md:inline">Tab 2: Verify Answer</span>
+              <span className="hidden md:inline">Tab 2: Verify an Answer</span>
               <span className="md:hidden">Verify</span>
-            </button>
-
-            {/* Tab 3: Dual Audit */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('dual')}
-              className={`flex-1 shrink-0 min-w-[130px] sm:min-w-0 flex items-center justify-center gap-2 py-2.5 sm:py-3 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-semibold transition-all ${
-                activeTab === 'dual'
-                  ? 'bg-white text-teal-950 shadow-xs border border-slate-200/80 font-bold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
-              }`}
-            >
-              <Microscope
-                className={`w-4 h-4 ${
-                  activeTab === 'dual' ? 'text-blue-700' : 'text-slate-400'
-                }`}
-              />
-              <span className="hidden md:inline">Tab 3: Dual Audit</span>
-              <span className="md:hidden">Dual Audit</span>
-            </button>
-
-            {/* Tab 4: Safety & Matra */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('safety')}
-              className={`flex-1 shrink-0 min-w-[130px] sm:min-w-0 flex items-center justify-center gap-2 py-2.5 sm:py-3 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-semibold transition-all ${
-                activeTab === 'safety'
-                  ? 'bg-white text-rose-950 shadow-xs border border-slate-200/80 font-bold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
-              }`}
-            >
-              <AlertOctagon
-                className={`w-4 h-4 ${
-                  activeTab === 'safety' ? 'text-rose-600' : 'text-slate-400'
-                }`}
-              />
-              <span className="hidden md:inline">Tab 4: Safety &amp; Matra</span>
-              <span className="md:hidden">Safety</span>
-            </button>
-
-            {/* Tab 5: Batch Audit */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('batch')}
-              className={`flex-1 shrink-0 min-w-[130px] sm:min-w-0 flex items-center justify-center gap-2 py-2.5 sm:py-3 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-semibold transition-all ${
-                activeTab === 'batch'
-                  ? 'bg-white text-purple-950 shadow-xs border border-slate-200/80 font-bold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
-              }`}
-            >
-              <ListChecks
-                className={`w-4 h-4 ${
-                  activeTab === 'batch' ? 'text-purple-600' : 'text-slate-400'
-                }`}
-              />
-              <span className="hidden md:inline">Tab 5: Batch Audit</span>
-              <span className="md:hidden">Batch</span>
             </button>
           </div>
 
@@ -567,7 +526,7 @@ export default function App() {
                 <div className="flex items-center gap-2 text-xs font-medium text-teal-900 bg-teal-50/70 border border-teal-200/70 px-4 py-2.5 rounded-xl">
                   <Bot className="w-4 h-4 text-teal-700 shrink-0" />
                   <span>
-                    <strong className="font-semibold">Workflow:</strong> Enter an Ayurveda question &rarr; <span className="font-semibold">AyurParam</span> generates a clinical response &rarr; <span className="font-semibold">AyurEval</span> verifies classical & modern evidence.
+                    <strong className="font-semibold">Workflow:</strong> Enter an Ayurveda-related question to retrieve relevant sources and generate a source-grounded explanation.
                   </span>
                 </div>
 
@@ -575,7 +534,7 @@ export default function App() {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                      Ayurveda Clinical or Lifestyle Question
+                      ASK YOUR AYURVEDA QUESTION.
                     </label>
                     <span className="text-xs text-slate-400">Classical Shloka & Clinical Inquiry</span>
                   </div>
@@ -583,7 +542,7 @@ export default function App() {
                     rows={4}
                     value={question}
                     onChange={(e) => setQuestion(e.target.value)}
-                    placeholder="Enter an Ayurvedic question (e.g., What are the classical indications, contraindications, and dosage of Ashwagandha in Vata-Vyadhi?)..."
+                    placeholder="Example: Explain the concept of Agni according to Charaka Samhita."
                     className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-700 transition-all text-slate-800 placeholder:text-slate-400 resize-y shadow-2xs"
                     required
                   />
@@ -593,7 +552,7 @@ export default function App() {
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
                   <div className="text-xs text-slate-500 flex items-center gap-1.5">
                     <BookOpen className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Cross-referenced against Brihat Trayi & commentaries</span>
+                    <span>Cross-referenced against NIIMH 28-Book Classical Corpus</span>
                   </div>
 
                   <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -611,7 +570,7 @@ export default function App() {
                     <button
                       type="submit"
                       disabled={loading || !question.trim()}
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teal-800 hover:bg-teal-900 active:bg-teal-950 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teal-900 hover:bg-teal-950 active:bg-teal-950 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {loading ? (
                         <>
@@ -621,7 +580,7 @@ export default function App() {
                       ) : (
                         <>
                           <Sparkles className="w-4 h-4 text-teal-200" />
-                          <span>Generate & Verify</span>
+                          <span>Explore Answer</span>
                         </>
                       )}
                     </button>
@@ -653,7 +612,7 @@ export default function App() {
                       type="text"
                       value={sourceAiName}
                       onChange={(e) => setSourceAiName(e.target.value)}
-                      placeholder="e.g., ChatGPT-4o, Gemini 1.5 Pro, Claude 3.5 Sonnet..."
+                      placeholder="e.g., AyuParam, ChatGPT, Gemini, Claude..."
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-700 transition-all text-slate-800 shadow-2xs"
                     />
                   </div>
@@ -677,7 +636,7 @@ export default function App() {
                     rows={6}
                     value={aiText}
                     onChange={(e) => setAiText(e.target.value)}
-                    placeholder="Paste the Ayurveda answer generated by ChatGPT, Gemini, or Claude here..."
+                    placeholder="Paste your Answer"
                     className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-700 transition-all text-slate-800 placeholder:text-slate-400 resize-y shadow-2xs"
                     required
                   />
@@ -705,7 +664,7 @@ export default function App() {
                     <button
                       type="submit"
                       disabled={loading || !aiText.trim()}
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teal-800 hover:bg-teal-900 active:bg-teal-950 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teal-900 hover:bg-teal-950 active:bg-teal-950 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {loading ? (
                         <>
@@ -715,7 +674,7 @@ export default function App() {
                       ) : (
                         <>
                           <ShieldCheck className="w-4 h-4 text-teal-200" />
-                          <span>Verify Claims</span>
+                          <span>Verify Answer</span>
                         </>
                       )}
                     </button>
@@ -735,7 +694,7 @@ export default function App() {
                   <span>
                     <strong className="font-semibold">Dual Audit Workflow:</strong> Paste any
                     Ayurvedic text &rarr; AyurEval simultaneously queries{' '}
-                    <span className="font-semibold">Classical Samhitas</span> (ChromaDB) +{' '}
+                    <span className="font-semibold">NIIMH 28-Book Classical Corpus</span> +{' '}
                     <span className="font-semibold">PubMed Biomedical Evidence</span> &rarr;
                     produces a unified dual-evidence verdict per claim.
                   </span>

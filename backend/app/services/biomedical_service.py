@@ -21,11 +21,14 @@ import json
 import logging
 import os
 import re
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
 
 logger = logging.getLogger(__name__)
+
+from app.services.provenance import source_registry
 
 # ---------------------------------------------------------------------------
 # NCBI PubMed E-utilities base URLs (no API key required; 3 req/s limit)
@@ -48,6 +51,30 @@ _STUDY_TYPE_PATTERNS: List[tuple[str, str]] = [
     (r"\bin vitro\b|\bcell line\b|\bin vivo\b|\banimal\b|\bmurine\b|\brat\b|\bmouse\b", "Pre-clinical Study"),
     (r"\breview\b|\boverview\b|\bsummary\b", "Review"),
 ]
+
+# ---------------------------------------------------------------------------
+# Herb-vs-physiological-concept guard
+# ---------------------------------------------------------------------------
+# Known herb / botanical name tokens. Used to ensure biomedical matching is
+# anchored on an actual herb name, never on a dosha / physiological concept
+# alone (e.g. Moringa must not attach to a Haridra claim merely because both
+# mention Kapha/Vata).
+_HERB_NAME_TOKENS: set[str] = {
+    "haridra", "turmeric", "curcuma", "ashwagandha", "withania", "triphala",
+    "tila", "sesame", "sesamum", "ghrita", "ghee", "amalaki", "haritaki",
+    "bibhitaki", "brahmi", "guduchi", "shatavari", "guggulu", "shunthi",
+    "nimba", "neem", "shigru", "moringa", "boswellia", "shallaki",
+    "nishamalaki",
+}
+
+# Ayurvedic physiological / dosha / textual concepts that are NOT herbs and
+# must never be treated as botanical entities for biomedical matching.
+_NON_HERB_CONCEPTS: set[str] = {
+    "srotas", "srotas", "agni", "prakriti", "vikriti", "dosha", "doshas",
+    "vata", "pitta", "kapha", "tridosha", "ama", "ojas", "dhatu", "mamsa",
+    "asthi", "majja", "shukra", "rasa", "rakta", "rasa", "virya", "vipaka",
+    "guna", "srotas", "manovaha srotas", "nidra", "sleep",
+}
 
 
 # ---------------------------------------------------------------------------
@@ -114,8 +141,10 @@ class BiomedicalEvidenceService:
         Returns:
             List of BiomedicalResult items sorted by relevance / recency.
         """
+        start_time = time.time()
         effective_query = self._build_pubmed_query(query, herb)
         results: List[BiomedicalResult] = []
+        source_used = "pubmed_live"
 
         # --- Attempt live PubMed retrieval ---
         try:
@@ -128,6 +157,7 @@ class BiomedicalEvidenceService:
                     "[BiomedicalService] PubMed returned %d result(s) for query: %s",
                     len(results), effective_query[:80],
                 )
+                self._log_biomedical_retrieval(query, "pubmed_live", results, start_time, passed_threshold=True)
                 return results
         except Exception as exc:
             logger.warning(
@@ -135,11 +165,13 @@ class BiomedicalEvidenceService:
             )
 
         # --- Fallback: local curated cache ---
+        source_used = "pubmed_curated"
         results = self._search_local_cache(query, herb, max_results)
         logger.info(
             "[BiomedicalService] Curated cache returned %d result(s) for herb='%s'",
             len(results), herb or query[:40],
         )
+        self._log_biomedical_retrieval(query, source_used, results, start_time, passed_threshold=len(results) > 0)
         return results
 
     def search_sync(
@@ -153,12 +185,39 @@ class BiomedicalEvidenceService:
         Use this inside synchronous contexts (e.g., test scripts) or when
         network access is unavailable.
         """
+        start_time = time.time()
         results = self._search_local_cache(query, herb, max_results)
         if not results:
             logger.info(
                 "[BiomedicalService] No curated cache entries found for '%s'.", herb or query
             )
+        self._log_biomedical_retrieval(query, "pubmed_curated", results, start_time, passed_threshold=len(results) > 0)
         return results
+
+    def _log_biomedical_retrieval(self, query: str, source_id: str, results: List[BiomedicalResult], start_time: float, passed_threshold: bool) -> None:
+        """Log biomedical retrieval to provenance database."""
+        try:
+            latency_ms = int((time.time() - start_time) * 1000)
+            retrieval_id = source_registry.generate_id("retr_bio_")
+            results_json = json.dumps([
+                {"passage_id": r.pmid, "score": r.relevance_score, "rank": i+1}
+                for i, r in enumerate(results)
+            ])
+            source_registry.log_retrieval(
+                source_registry.RetrievalRecordCreate(
+                    retrieval_id=retrieval_id,
+                    query_text=query,
+                    source_id=source_id,
+                    chroma_collection="",  # not applicable for biomedical
+                    top_k=len(results) if results else 0,
+                    passed_threshold=passed_threshold,
+                    results_json=results_json,
+                    latency_ms=latency_ms,
+                    status=source_registry.RetrievalStatus.SUCCESS if passed_threshold else source_registry.RetrievalStatus.PARTIAL,
+                )
+            )
+        except Exception as exc:
+            print(f"[BiomedicalService] Provenance logging failed: {exc}")
 
     # ------------------------------------------------------------------
     # PubMed E-utilities (async)
@@ -259,6 +318,21 @@ class BiomedicalEvidenceService:
             kw_tokens = set(entry.get("keywords", []))
             # Keyword hit score
             kw_hits = len(all_tokens & kw_tokens)
+            # Relevance gate: when a specific herb is given, the entry must mention
+            # that herb (by keyword) so unrelated studies (e.g. Ashwagandha on a
+            # Haridra claim) are never attached.
+            herb_kw_hits = len(herb_tokens & kw_tokens)
+            if herb_tokens and herb_kw_hits == 0:
+                continue
+            # When no explicit herb is detected, anchor matching on an actual
+            # herb-name token on BOTH sides so a dosha/physiological term
+            # (e.g. Vata/Kapha) cannot pull in an unrelated herb such as
+            # Moringa oleifera / Shigru for a Haridra inquiry.
+            if not herb_tokens:
+                query_herb_hits = len(query_tokens & _HERB_NAME_TOKENS)
+                entry_herb_hits = len(kw_tokens & _HERB_NAME_TOKENS)
+                if query_herb_hits == 0 or entry_herb_hits == 0:
+                    continue
             # Title / abstract token overlap
             text_tokens = self._tokenize(
                 entry.get("title", "") + " " + entry.get("abstract_snippet", "")

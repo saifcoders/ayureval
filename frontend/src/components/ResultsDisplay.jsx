@@ -85,12 +85,19 @@ export default function ResultsDisplay({ result }) {
 
         {generated_answer && (
           <div className="mt-4 pt-3 border-t border-slate-100">
-            <span className="block text-xs font-semibold uppercase text-slate-500 mb-1">
-              Audited AI Answer
+            <span className="block text-xs font-semibold uppercase text-slate-500 mb-2">
+              AyuParam Answer
             </span>
-            <p className="text-xs text-slate-600 italic bg-amber-50/50 p-3 rounded-lg border border-amber-100">
-              "{generated_answer}"
-            </p>
+            <div className="text-sm text-slate-800 leading-7 not-italic bg-white p-4 rounded-xl border border-slate-200/80 space-y-3 text-left">
+              {generated_answer
+                .split(/\n\n+/)
+                .filter((p) => p.trim())
+                .map((para, i) => (
+                  <p key={i} className="whitespace-pre-wrap">
+                    {para.trim()}
+                  </p>
+                ))}
+            </div>
           </div>
         )}
       </div>
@@ -159,7 +166,7 @@ export default function ResultsDisplay({ result }) {
                     <Activity className="w-3.5 h-3.5 text-purple-700" />
                     <span>Modern Scientific Evidence</span>
                   </div>
-                  <p className="text-xs text-purple-900">
+                  <p className="text-sm sm:text-base text-purple-900 leading-7">
                     {claim.scientific_evidence}
                   </p>
                 </div>

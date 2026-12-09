@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     app_name: str = "AyurEval Verification API"
     version: str = "1.0.0"
     api_v1_prefix: str = "/api/v1"
-
+    cognexa_siddhanta_kosha_enabled: bool = True
     # Server Configuration
     env: str = "development"
     debug: bool = True
@@ -61,6 +61,14 @@ class Settings(BaseSettings):
     commentaries_path: str = "./data/commentaries"
     scientific_path: str = "./data/scientific"
 
+    # Provenance Database
+    provenance_db_path: str = "./data/provenance.db"
+
+    # Charaka Samhita full master dataset (merged Sutrasthana v2 + all staged batches)
+    charaka_sutrasthana_v2_db_path: str = "../../charaka_pipeline/charaka_sutrasthana_master_v2.db"
+    charaka_sutrasthana_v2_json_path: str = "../../charaka_pipeline/sutrasthana_master_v2.json"
+    charaka_samhita_master_full_db_path: str = "../../charaka_pipeline/charaka_samhita_master_full.db"
+
     # Optional LLM Provider Keys & Model Configurations
     openai_api_key: str = ""
     gemini_api_key: str = ""
@@ -69,6 +77,11 @@ class Settings(BaseSettings):
     llm_model: str = "ayurparam-v1"
     llm_temperature: float = 0.3
     ollama_base_url: str = "http://localhost:11434"
+
+    # Local GGUF (llama.cpp) model configuration
+    local_gguf_path: str = "models/AyurParam-Q4_K_M.gguf"
+    llama_gpu_layers: int = 0
+    llama_n_ctx: int = 2048
 
     # Compatibility properties for uppercase access
     @property
@@ -121,6 +134,23 @@ class Settings(BaseSettings):
     @property
     def EMBEDDING_MODEL_NAME(self) -> str:
         return self.embedding_model_name
+
+    @property
+    def PROVENANCE_DB_PATH(self) -> str:
+        return self.provenance_db_path
+
+    @property
+    def CHARAKA_SUTRASthANA_V2_DB_PATH(self) -> str:
+        return self.charaka_sutrasthana_v2_db_path
+
+    @property
+    def CHARAKA_SUTRASthANA_V2_JSON_PATH(self) -> str:
+        return self.charaka_sutrasthana_v2_json_path
+
+    @property
+    def CHARAKA_SAMHITA_MASTER_FULL_DB_PATH(self) -> str:
+        return self.charaka_samhita_master_full_db_path
+
 
     try:
         model_config = SettingsConfigDict(
