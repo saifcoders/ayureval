@@ -4,7 +4,7 @@
   healthcheckStartupTimeout = 300
 
 [deploy.releaseCommand]
-  command = "pip install -r requirements.txt"
+  command = "pip install -r backend/requirements.deploy.txt"
 
 [observability]
   enabled = true

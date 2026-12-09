@@ -1,0 +1,23 @@
+# ==============================================================================
+# AyurEval Backend - Lean Deployment Requirements (Render / Railway)
+# ==============================================================================
+# This file excludes heavy C++ compile-from-source packages (torch, transformers,
+# sentence-transformers, langchain, llama-cpp-python) that cause OOM during
+# `docker build` on 8GB-RAM platforms. Those packages are imported lazily with
+# graceful fallbacks at runtime; they are NOT needed at container build time.
+# ==============================================================================
+
+# Core Web Framework and Async Server
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+python-dotenv>=1.0.0
+httpx>=0.27.0
+beautifulsoup4>=4.12.0
+
+# Vector Database (imported at module level in vector_store.py)
+chromadb>=0.4.24
+
+# Document Ingestion (PDF Samhitas & Scientific Papers)
+pypdf>=4.1.0
